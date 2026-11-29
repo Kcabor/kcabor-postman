@@ -1,6 +1,6 @@
 {
   "info": {
-    "_postman_id": "f6374247-958e-4e8c-a0cf-378ab2d768e7",
+    "_postman_id": "e4c7572c-6935-4fe5-b8de-2a577c2a51f5",
     "name": "Kcabor API v1",
     "description": "Every Kcabor Developer API endpoint (api.kcabor.com/v1). Pick the \"Kcabor Test\" or \"Kcabor Live\" environment and set secret_key. Test keys (kc_test_sk_...) never reach real riders or move real money.\n\nGenerated from the OpenAPI spec by sdks/postman/scripts/generate.mjs.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
@@ -798,6 +798,85 @@
                 }
               ],
               "body": "{\n  \"data\": [\n    {\n      \"id\": \"string\",\n      \"object\": \"string\",\n      \"environment\": \"string\",\n      \"reference\": \"ORDER-1001\",\n      \"status\": \"string\",\n      \"service\": {\n        \"service_id\": \"string\",\n        \"name\": \"Ada Obi\",\n        \"category\": \"string\"\n      },\n      \"variation_code\": \"string\",\n      \"customer_id\": \"string\",\n      \"phone\": \"+2348012345678\",\n      \"quantity\": 1,\n      \"price\": {},\n      \"receipt\": {},\n      \"failure_reason\": \"Customer asked to cancel\",\n      \"metadata\": {},\n      \"completed_at\": \"string\",\n      \"failed_at\": \"string\",\n      \"refunded_at\": \"string\",\n      \"created_at\": \"string\",\n      \"updated_at\": \"string\"\n    }\n  ],\n  \"meta\": {\n    \"has_more\": false,\n    \"next_cursor\": \"string\",\n    \"request_id\": \"string\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Check a pending purchase now",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/bills/purchases/{{purchase_id}}/requery",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "bills",
+                "purchases",
+                "{{purchase_id}}",
+                "requery"
+              ],
+              "query": []
+            },
+            "description": "Asks the provider about a pending live purchase straight away instead of waiting for Kcabor's own checks. A\nconfirmed failure is refunded once (`bill.refunded`); a delivered one completes (`bill.completed`). A finished\npurchase is returned as it is, so retrying is safe. Each purchase can be checked once per cooldown (default\n60 s; 429 `rate_limited` with `Retry-After`). Test purchases: 409 `bill_purchase_not_requeryable`.\n\n`POST /v1/bills/purchases/{purchaseId}/requery`",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/bills/purchases/{{purchase_id}}/requery",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "bills",
+                    "purchases",
+                    "{{purchase_id}}",
+                    "requery"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"object\": \"string\",\n    \"environment\": \"string\",\n    \"reference\": \"ORDER-1001\",\n    \"status\": \"string\",\n    \"service\": {\n      \"service_id\": \"string\",\n      \"name\": \"Ada Obi\",\n      \"category\": \"string\"\n    },\n    \"variation_code\": \"string\",\n    \"customer_id\": \"string\",\n    \"phone\": \"+2348012345678\",\n    \"quantity\": 1,\n    \"price\": {},\n    \"receipt\": {},\n    \"failure_reason\": \"Customer asked to cancel\",\n    \"metadata\": {},\n    \"completed_at\": \"string\",\n    \"failed_at\": \"string\",\n    \"refunded_at\": \"string\",\n    \"created_at\": \"string\",\n    \"updated_at\": \"string\"\n  },\n  \"meta\": {\n    \"request_id\": \"string\"\n  }\n}"
             }
           ]
         },
@@ -5574,6 +5653,160 @@
           ]
         },
         {
+          "name": "Tip the driver",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rides/{{ride_id}}/tip",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rides",
+                "{{ride_id}}",
+                "tip"
+              ],
+              "query": []
+            },
+            "description": "Needs an `Idempotency-Key`. Once a ride is completed you can tip its driver once; the tip is charged like a\nride (balance or invoice) and paid to the driver in full. 409 `ride_not_tippable` before completion or a\nsecond time. Sends `ride.tipped`.\n\n`POST /v1/rides/{rideId}/tip`",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 100\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/rides/{{ride_id}}/tip",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "rides",
+                    "{{ride_id}}",
+                    "tip"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"object\": \"string\",\n    \"environment\": \"string\",\n    \"reference\": \"ORDER-1001\",\n    \"status\": \"string\",\n    \"vehicle_type\": {},\n    \"quote_id\": \"{{quote_id}}\",\n    \"tracking_code\": \"string\",\n    \"tracking_url\": \"https://example.com/webhooks/kcabor\",\n    \"scheduled_for\": \"string\",\n    \"pickup\": {},\n    \"dropoff\": {},\n    \"stops\": [\n      {}\n    ],\n    \"passenger\": {\n      \"name\": \"Ada Obi\",\n      \"phone\": \"+2348012345678\"\n    },\n    \"trip_pin\": \"string\",\n    \"distance_m\": 1,\n    \"duration_minutes\": 1,\n    \"driver\": {},\n    \"fare\": {},\n    \"cancellation\": {},\n    \"metadata\": {},\n    \"driver_assigned_at\": \"string\",\n    \"driver_arrived_at\": \"string\",\n    \"started_at\": \"string\",\n    \"completed_at\": \"string\",\n    \"cancelled_at\": \"string\",\n    \"created_at\": \"string\",\n    \"updated_at\": \"string\"\n  },\n  \"meta\": {\n    \"request_id\": \"string\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Rate the driver",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rides/{{ride_id}}/rating",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rides",
+                "{{ride_id}}",
+                "rating"
+              ],
+              "query": []
+            },
+            "description": "Needs an `Idempotency-Key`. Rate the driver of a completed ride once, 1 to 5, with an optional comment; it\ncounts toward the driver's Kcabor rating like a passenger's. 409 `ride_not_rateable` before completion or a\nsecond time. Sends `ride.rated`.\n\n`POST /v1/rides/{rideId}/rating`",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 1,\n  \"comment\": \"string\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/rides/{{ride_id}}/rating",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "rides",
+                    "{{ride_id}}",
+                    "rating"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"object\": \"string\",\n    \"environment\": \"string\",\n    \"reference\": \"ORDER-1001\",\n    \"status\": \"string\",\n    \"vehicle_type\": {},\n    \"quote_id\": \"{{quote_id}}\",\n    \"tracking_code\": \"string\",\n    \"tracking_url\": \"https://example.com/webhooks/kcabor\",\n    \"scheduled_for\": \"string\",\n    \"pickup\": {},\n    \"dropoff\": {},\n    \"stops\": [\n      {}\n    ],\n    \"passenger\": {\n      \"name\": \"Ada Obi\",\n      \"phone\": \"+2348012345678\"\n    },\n    \"trip_pin\": \"string\",\n    \"distance_m\": 1,\n    \"duration_minutes\": 1,\n    \"driver\": {},\n    \"fare\": {},\n    \"cancellation\": {},\n    \"metadata\": {},\n    \"driver_assigned_at\": \"string\",\n    \"driver_arrived_at\": \"string\",\n    \"started_at\": \"string\",\n    \"completed_at\": \"string\",\n    \"cancelled_at\": \"string\",\n    \"created_at\": \"string\",\n    \"updated_at\": \"string\"\n  },\n  \"meta\": {\n    \"request_id\": \"string\"\n  }\n}"
+            }
+          ]
+        },
+        {
           "name": "Advance a test ride",
           "request": {
             "method": "POST",
@@ -5827,6 +6060,66 @@
                 }
               ],
               "body": "{\n  \"data\": {\n    \"object\": \"string\",\n    \"ride_id\": \"string\",\n    \"status\": \"scheduled\",\n    \"driver\": {\n      \"name\": \"Ada Obi\",\n      \"phone\": \"+2348012345678\",\n      \"vehicle\": {\n        \"description\": \"Call on arrival\",\n        \"plate\": \"string\",\n        \"color\": \"string\"\n      }\n    },\n    \"eta_minutes\": 1\n  },\n  \"meta\": \"string\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Ride receipt",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/rides/{{ride_id}}/receipt",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "rides",
+                "{{ride_id}}",
+                "receipt"
+              ],
+              "query": []
+            },
+            "description": "For a completed, settled ride: the amounts and a link to the branded receipt (PDF) that works for an hour\nwithout a key (ask again for a fresh link). Before the fare is settled this answers 404 `resource_not_found`.\n\n`GET /v1/rides/{rideId}/receipt`"
+          },
+          "response": [
+            {
+              "name": "200 example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/rides/{{ride_id}}/receipt",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "rides",
+                    "{{ride_id}}",
+                    "receipt"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"object\": \"string\",\n    \"ride_id\": \"string\",\n    \"currency\": \"string\",\n    \"fare\": 1,\n    \"tip\": 1,\n    \"total\": 1,\n    \"completed_at\": \"string\",\n    \"url\": \"https://example.com/webhooks/kcabor\",\n    \"url_expires_at\": \"string\",\n    \"simulated\": false\n  },\n  \"meta\": \"string\"\n}"
             }
           ]
         }

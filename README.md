@@ -1,6 +1,10 @@
 # Kcabor API Postman collection
 
-`kcabor-api-v1.postman_collection.json` is a Postman v2.1 collection with every `/v1` endpoint (108 requests in 17 folders) plus the OAuth endpoints. Each request has an example body and an example response taken from the OpenAPI spec.
+[![CI](https://github.com/Kcabor/kcabor-postman/actions/workflows/validate.yml/badge.svg)](https://github.com/Kcabor/kcabor-postman/actions/workflows/validate.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+Source and issues: https://github.com/Kcabor/kcabor-postman
+
+`kcabor-api-v1.postman_collection.json` is a Postman v2.1 collection with every `/v1` endpoint (112 requests in 18 folders) plus the OAuth endpoints. Each request has an example body and an example response taken from the OpenAPI spec.
 
 ## Use it
 
