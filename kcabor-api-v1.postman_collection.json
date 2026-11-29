@@ -52,6 +52,11 @@
   ],
   "variable": [
     {
+      "key": "baseUrl",
+      "value": "https://api.kcabor.com/v1",
+      "type": "string"
+    },
+    {
       "key": "quote_id",
       "value": ""
     },

@@ -280,12 +280,13 @@ const collection = {
     { listen: 'prerequest', script: { type: 'text/javascript', exec: preRequest } },
     { listen: 'test', script: { type: 'text/javascript', exec: tests } },
   ],
-  variable: [
+  variable: [{ key: 'baseUrl', value: 'https://api.kcabor.com/v1', type: 'string' }, ...[
     'quote_id', 'delivery_id', 'errand_quote_id', 'errand_id', 'ride_quote_id', 'ride_id', 'purchase_id', 'service_id', 'invoice_id',
     'store_id', 'product_id', 'category_id', 'order_id', 'sync_id', 'endpoint_id', 'event_id', 'customer_store_id',
     'customer_quote_id', 'customer_order_id', 'customer_access_token', 'customer_refresh_token', 'oauth_code',
     'pkce_verifier', 'pkce_challenge', 'last_idempotency_key',
-  ].map((key) => ({ key, value: '' })),
+  ].map((key) => ({ key, value: '' }))],
+  // Default host so the collection works without an environment and Postman's publisher check can see api.kcabor.com; environments override it.
   item: [...folders.entries()].map(([name, item]) => ({ name, item })),
 };
 
