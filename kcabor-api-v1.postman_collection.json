@@ -1,6 +1,6 @@
 {
   "info": {
-    "_postman_id": "e4c7572c-6935-4fe5-b8de-2a577c2a51f5",
+    "_postman_id": "f4ec57d2-945c-4b45-ae8e-2af7f61ca588",
     "name": "Kcabor API v1",
     "description": "Every Kcabor Developer API endpoint (api.kcabor.com/v1). Pick the \"Kcabor Test\" or \"Kcabor Live\" environment and set secret_key. Test keys (kc_test_sk_...) never reach real riders or move real money.\n\nGenerated from the OpenAPI spec by sdks/postman/scripts/generate.mjs.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
@@ -41,8 +41,8 @@
           "  const body = pm.response.json();",
           "  const d = body && body.data;",
           "  if (d && !Array.isArray(d) && typeof d.id === 'string') {",
-          "    const map = { delivery_quote: 'quote_id', delivery: 'delivery_id', errand_quote: 'errand_quote_id', errand: 'errand_id', ride_quote: 'ride_quote_id', ride: 'ride_id', bill_purchase: 'purchase_id', webhook_endpoint: 'endpoint_id', event: 'event_id' };",
-          "    if (map[d.object]) { pm.collectionVariables.set(map[d.object], d.id); }",
+          "    const map = { delivery_quote: 'quote_id', delivery: 'delivery_id', errand_quote: 'errand_quote_id', errand: 'errand_id', ride_quote: 'ride_quote_id', ride: 'ride_id', bill_purchase: 'purchase_id', webhook_endpoint: 'endpoint_id', event: 'event_id', connected_account: 'kcabor_account' };",
+          "    if (map[d.object]) { if (map[d.object] === 'kcabor_account' && pm.environment.has('kcabor_account')) { pm.environment.set('kcabor_account', d.id); } else { pm.collectionVariables.set(map[d.object], d.id); } }",
           "  }",
           "  if (body && body.error) { console.log('Kcabor error', body.error.code, body.error.request_id); }",
           "} catch (e) {}"
@@ -155,6 +155,10 @@
     {
       "key": "last_idempotency_key",
       "value": ""
+    },
+    {
+      "key": "kcabor_account",
+      "value": ""
     }
   ],
   "item": [
@@ -169,6 +173,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               }
             ],
             "url": {
@@ -192,6 +202,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   }
                 ],
                 "url": {
@@ -225,6 +241,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               }
             ],
             "url": {
@@ -237,7 +259,7 @@
               ],
               "query": []
             },
-            "description": "The business and the key making this request, with the rate limit that applies to it.\n\n`GET /v1/me`"
+            "description": "The business and the key making this request, with the rate limit that applies to it. With the\n`Kcabor-Account` header, `business` is the connected merchant's, `platform` is yours, `connected_account` is the\naccount object and `rate_limit_per_minute` is the per-account limit.\n\n`GET /v1/me`"
           },
           "response": [
             {
@@ -248,6 +270,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   }
                 ],
                 "url": {
@@ -269,7 +297,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"object\": \"string\",\n    \"environment\": \"test\",\n    \"business\": {},\n    \"key\": {},\n    \"rate_limit_per_minute\": 1\n  },\n  \"meta\": {\n    \"request_id\": \"string\"\n  }\n}"
+              "body": "{\n  \"data\": {\n    \"object\": \"string\",\n    \"environment\": \"test\",\n    \"business\": {},\n    \"key\": {},\n    \"rate_limit_per_minute\": 1,\n    \"platform\": {},\n    \"connected_account\": {}\n  },\n  \"meta\": {\n    \"request_id\": \"string\"\n  }\n}"
             }
           ]
         }
@@ -286,6 +314,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               }
             ],
             "url": {
@@ -310,6 +344,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   }
                 ],
                 "url": {
@@ -344,6 +384,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               }
             ],
             "url": {
@@ -367,6 +413,12 @@
                   "value": "string",
                   "description": "A transaction id (txn_...). Returns older transactions.",
                   "disabled": true
+                },
+                {
+                  "key": "account",
+                  "value": "string",
+                  "description": "Platforms: only movements for this connected account (acct_...).",
+                  "disabled": true
                 }
               ]
             },
@@ -381,6 +433,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   }
                 ],
                 "url": {
@@ -415,6 +473,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               }
             ],
             "url": {
@@ -464,6 +528,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   }
                 ],
                 "url": {
@@ -498,6 +568,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               }
             ],
             "url": {
@@ -523,6 +599,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   }
                 ],
                 "url": {
@@ -1166,6 +1248,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               }
             ],
             "url": {
@@ -1191,6 +1279,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   }
                 ],
                 "url": {
@@ -1226,6 +1320,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               },
               {
                 "key": "Content-Type",
@@ -1266,6 +1366,12 @@
                     "value": "application/json"
                   },
                   {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
+                  },
+                  {
                     "key": "Content-Type",
                     "value": "application/json"
                   }
@@ -1303,6 +1409,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               }
             ],
             "url": {
@@ -1359,6 +1471,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   }
                 ],
                 "url": {
@@ -1394,6 +1512,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               },
               {
                 "key": "Content-Type",
@@ -1434,6 +1558,12 @@
                     "value": "application/json"
                   },
                   {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
+                  },
+                  {
                     "key": "Content-Type",
                     "value": "application/json"
                   }
@@ -1471,6 +1601,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               }
             ],
             "url": {
@@ -1497,6 +1633,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   }
                 ],
                 "url": {
@@ -1533,6 +1675,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               },
               {
                 "key": "Content-Type",
@@ -1574,6 +1722,12 @@
                     "value": "application/json"
                   },
                   {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
+                  },
+                  {
                     "key": "Content-Type",
                     "value": "application/json"
                   }
@@ -1612,6 +1766,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               }
             ],
             "url": {
@@ -1638,6 +1798,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   }
                 ],
                 "url": {
@@ -1674,6 +1840,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               }
             ],
             "url": {
@@ -1700,6 +1872,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   }
                 ],
                 "url": {
@@ -1736,6 +1914,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               }
             ],
             "url": {
@@ -1763,6 +1947,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   }
                 ],
                 "url": {
@@ -1800,6 +1990,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               },
               {
                 "key": "Content-Type",
@@ -1841,6 +2037,12 @@
                     "value": "application/json"
                   },
                   {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
+                  },
+                  {
                     "key": "Content-Type",
                     "value": "application/json"
                   }
@@ -1879,6 +2081,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               }
             ],
             "url": {
@@ -1905,6 +2113,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   }
                 ],
                 "url": {
@@ -1941,6 +2155,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               },
               {
                 "key": "Content-Type",
@@ -1981,6 +2201,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   },
                   {
                     "key": "Content-Type",
@@ -2024,6 +2250,12 @@
                 "value": "application/json"
               },
               {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
+              },
+              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -2060,6 +2292,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   },
                   {
                     "key": "Content-Type",
@@ -2101,6 +2339,12 @@
                 "value": "application/json"
               },
               {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
+              },
+              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -2140,6 +2384,12 @@
                     "value": "application/json"
                   },
                   {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
+                  },
+                  {
                     "key": "Content-Type",
                     "value": "application/json"
                   }
@@ -2167,6 +2417,853 @@
                 }
               ],
               "body": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Connect",
+      "item": [
+        {
+          "name": "List connected accounts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/connected-accounts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "connected-accounts"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "pending",
+                  "description": "",
+                  "disabled": true
+                },
+                {
+                  "key": "platform_reference",
+                  "value": "ORDER-1001",
+                  "description": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "1",
+                  "description": "1 to 100. Default 20.",
+                  "disabled": true
+                },
+                {
+                  "key": "starting_after",
+                  "value": "string",
+                  "description": "A connected account id (acct_...). Returns the accounts created before it, newest first.",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Newest first, in the key's environment. Page with `starting_after` set to the last id while\n`meta.has_more` is true. `requirements` here are the last ones computed; retrieve one account for live values.\n\n`GET /v1/connected-accounts`"
+          },
+          "response": [
+            {
+              "name": "200 example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/connected-accounts",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "connected-accounts"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": \"string\",\n      \"object\": \"string\",\n      \"environment\": \"test\",\n      \"status\": \"pending\",\n      \"business_type\": \"string\",\n      \"platform_reference\": \"ORDER-1001\",\n      \"business\": {\n        \"id\": \"string\",\n        \"name\": \"Ada Obi\"\n      },\n      \"stores\": [\n        {\n          \"id\": 1,\n          \"name\": \"Ada Obi\",\n          \"status\": \"suspended\",\n          \"catalogue_authority\": false\n        }\n      ],\n      \"scopes\": {\n        \"requested\": [],\n        \"granted\": []\n      },\n      \"fee_payer\": \"account\",\n      \"application_fee\": {\n        \"percent_bps\": 1,\n        \"flat_kobo\": 6\n      },\n      \"capabilities\": {\n        \"store_management\": \"active\",\n        \"marketplace_orders\": \"active\",\n        \"deliveries\": \"active\",\n        \"payouts\": \"active\"\n      },\n      \"requirements\": {\n        \"currently_due\": [\n          \"string\"\n        ],\n        \"eventually_due\": [\n          \"string\"\n        ],\n        \"past_due\": [\n          \"string\"\n        ],\n        \"pending_verification\": [\n          \"string\"\n        ]\n      },\n      \"onboarding_type\": \"string\",\n      \"metadata\": \"string\",\n      \"created_at\": \"string\",\n      \"connected_at\": \"string\",\n      \"deauthorized_at\": \"string\"\n    }\n  ],\n  \"meta\": \"string\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create a connected account",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/connected-accounts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "connected-accounts"
+              ],
+              "query": []
+            },
+            "description": "Starts onboarding a merchant. Then mint a hosted onboarding link for them. With a test key the account is a\ntest account straight away (its scopes granted, a sandbox store), which you move with the sandbox advance\nendpoint. Needs an `Idempotency-Key`.\n\n`POST /v1/connected-accounts`",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"platform_reference\": \"ORDER-1001\",\n  \"business_type\": \"individual\",\n  \"email\": \"ada@example.com\",\n  \"phone\": \"+2348012345678\",\n  \"business\": {\n    \"name\": \"Ada Obi\",\n    \"legal_name\": \"string\",\n    \"rc_number\": \"string\"\n  },\n  \"store\": {\n    \"name\": \"Ada Obi\",\n    \"vendor_type\": \"string\",\n    \"address\": \"12 Admiralty Way, Lekki Phase 1, Lagos\",\n    \"latitude\": -90,\n    \"longitude\": -180,\n    \"phone\": \"+2348012345678\",\n    \"email\": \"ada@example.com\"\n  },\n  \"requested_scopes\": [\n    \"stores:read\"\n  ],\n  \"fee_payer\": \"platform\",\n  \"application_fee\": {\n    \"percent_bps\": 0,\n    \"flat_kobo\": 6\n  },\n  \"metadata\": [\n    \"string\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/connected-accounts",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "connected-accounts"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"object\": \"string\",\n    \"environment\": \"test\",\n    \"status\": \"pending\",\n    \"business_type\": \"string\",\n    \"platform_reference\": \"ORDER-1001\",\n    \"business\": {\n      \"id\": \"string\",\n      \"name\": \"Ada Obi\"\n    },\n    \"stores\": [\n      {\n        \"id\": 1,\n        \"name\": \"Ada Obi\",\n        \"status\": \"suspended\",\n        \"catalogue_authority\": false\n      }\n    ],\n    \"scopes\": {\n      \"requested\": [],\n      \"granted\": []\n    },\n    \"fee_payer\": \"account\",\n    \"application_fee\": {\n      \"percent_bps\": 1,\n      \"flat_kobo\": 6\n    },\n    \"capabilities\": {\n      \"store_management\": \"active\",\n      \"marketplace_orders\": \"active\",\n      \"deliveries\": \"active\",\n      \"payouts\": \"active\"\n    },\n    \"requirements\": {\n      \"currently_due\": [\n        \"string\"\n      ],\n      \"eventually_due\": [\n        \"string\"\n      ],\n      \"past_due\": [\n        \"string\"\n      ],\n      \"pending_verification\": [\n        \"string\"\n      ]\n    },\n    \"onboarding_type\": \"string\",\n    \"metadata\": \"string\",\n    \"created_at\": \"string\",\n    \"connected_at\": \"string\",\n    \"deauthorized_at\": \"string\"\n  },\n  \"meta\": \"string\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Retrieve a connected account",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/connected-accounts/{{accountId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "connected-accounts",
+                "{{accountId}}"
+              ],
+              "query": []
+            },
+            "description": "The status, stores, scopes, capabilities and requirements (codes only). A disconnected account shows its\nstatus only. Another platform's account and a missing one both answer `404 account_not_found`.\n\n`GET /v1/connected-accounts/{accountId}`"
+          },
+          "response": [
+            {
+              "name": "200 example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/connected-accounts/{{accountId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "connected-accounts",
+                    "{{accountId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"object\": \"string\",\n    \"environment\": \"test\",\n    \"status\": \"pending\",\n    \"business_type\": \"string\",\n    \"platform_reference\": \"ORDER-1001\",\n    \"business\": {\n      \"id\": \"string\",\n      \"name\": \"Ada Obi\"\n    },\n    \"stores\": [\n      {\n        \"id\": 1,\n        \"name\": \"Ada Obi\",\n        \"status\": \"suspended\",\n        \"catalogue_authority\": false\n      }\n    ],\n    \"scopes\": {\n      \"requested\": [],\n      \"granted\": []\n    },\n    \"fee_payer\": \"account\",\n    \"application_fee\": {\n      \"percent_bps\": 1,\n      \"flat_kobo\": 6\n    },\n    \"capabilities\": {\n      \"store_management\": \"active\",\n      \"marketplace_orders\": \"active\",\n      \"deliveries\": \"active\",\n      \"payouts\": \"active\"\n    },\n    \"requirements\": {\n      \"currently_due\": [\n        \"string\"\n      ],\n      \"eventually_due\": [\n        \"string\"\n      ],\n      \"past_due\": [\n        \"string\"\n      ],\n      \"pending_verification\": [\n        \"string\"\n      ]\n    },\n    \"onboarding_type\": \"string\",\n    \"metadata\": \"string\",\n    \"created_at\": \"string\",\n    \"connected_at\": \"string\",\n    \"deauthorized_at\": \"string\"\n  },\n  \"meta\": \"string\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update a connected account",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/connected-accounts/{{accountId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "connected-accounts",
+                "{{accountId}}"
+              ],
+              "query": []
+            },
+            "description": "Change `metadata`, `platform_reference`, `prefill` (pending only), `requested_scopes`, `fee_payer` or\n`application_fee`. Widening scopes or making the merchant pay needs their consent through an\n`account_update` onboarding link.\n\n`PATCH /v1/connected-accounts/{accountId}`",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"platform_reference\": \"ORDER-1001\",\n  \"business_type\": \"individual\",\n  \"prefill\": {\n    \"email\": \"ada@example.com\",\n    \"phone\": \"+2348012345678\",\n    \"business\": [\n      \"string\"\n    ],\n    \"store\": [\n      \"string\"\n    ]\n  },\n  \"requested_scopes\": [\n    \"stores:read\"\n  ],\n  \"fee_payer\": \"platform\",\n  \"application_fee\": {\n    \"percent_bps\": 0,\n    \"flat_kobo\": 6\n  },\n  \"metadata\": [\n    \"string\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 example",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/connected-accounts/{{accountId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "connected-accounts",
+                    "{{accountId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"object\": \"string\",\n    \"environment\": \"test\",\n    \"status\": \"pending\",\n    \"business_type\": \"string\",\n    \"platform_reference\": \"ORDER-1001\",\n    \"business\": {\n      \"id\": \"string\",\n      \"name\": \"Ada Obi\"\n    },\n    \"stores\": [\n      {\n        \"id\": 1,\n        \"name\": \"Ada Obi\",\n        \"status\": \"suspended\",\n        \"catalogue_authority\": false\n      }\n    ],\n    \"scopes\": {\n      \"requested\": [],\n      \"granted\": []\n    },\n    \"fee_payer\": \"account\",\n    \"application_fee\": {\n      \"percent_bps\": 1,\n      \"flat_kobo\": 6\n    },\n    \"capabilities\": {\n      \"store_management\": \"active\",\n      \"marketplace_orders\": \"active\",\n      \"deliveries\": \"active\",\n      \"payouts\": \"active\"\n    },\n    \"requirements\": {\n      \"currently_due\": [\n        \"string\"\n      ],\n      \"eventually_due\": [\n        \"string\"\n      ],\n      \"past_due\": [\n        \"string\"\n      ],\n      \"pending_verification\": [\n        \"string\"\n      ]\n    },\n    \"onboarding_type\": \"string\",\n    \"metadata\": \"string\",\n    \"created_at\": \"string\",\n    \"connected_at\": \"string\",\n    \"deauthorized_at\": \"string\"\n  },\n  \"meta\": \"string\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Disconnect a connected account",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/connected-accounts/{{accountId}}/deauthorize",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "connected-accounts",
+                "{{accountId}}",
+                "deauthorize"
+              ],
+              "query": []
+            },
+            "description": "Takes effect at once: requests with its `Kcabor-Account` header answer `403 account_not_active`. The merchant\nkeeps their Kcabor account, stores and catalogue. Needs an `Idempotency-Key`.\n\n`POST /v1/connected-accounts/{accountId}/deauthorize`",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Customer asked to cancel\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/connected-accounts/{{accountId}}/deauthorize",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "connected-accounts",
+                    "{{accountId}}",
+                    "deauthorize"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"object\": \"string\",\n    \"environment\": \"test\",\n    \"status\": \"pending\",\n    \"business_type\": \"string\",\n    \"platform_reference\": \"ORDER-1001\",\n    \"business\": {\n      \"id\": \"string\",\n      \"name\": \"Ada Obi\"\n    },\n    \"stores\": [\n      {\n        \"id\": 1,\n        \"name\": \"Ada Obi\",\n        \"status\": \"suspended\",\n        \"catalogue_authority\": false\n      }\n    ],\n    \"scopes\": {\n      \"requested\": [],\n      \"granted\": []\n    },\n    \"fee_payer\": \"account\",\n    \"application_fee\": {\n      \"percent_bps\": 1,\n      \"flat_kobo\": 6\n    },\n    \"capabilities\": {\n      \"store_management\": \"active\",\n      \"marketplace_orders\": \"active\",\n      \"deliveries\": \"active\",\n      \"payouts\": \"active\"\n    },\n    \"requirements\": {\n      \"currently_due\": [\n        \"string\"\n      ],\n      \"eventually_due\": [\n        \"string\"\n      ],\n      \"past_due\": [\n        \"string\"\n      ],\n      \"pending_verification\": [\n        \"string\"\n      ]\n    },\n    \"onboarding_type\": \"string\",\n    \"metadata\": \"string\",\n    \"created_at\": \"string\",\n    \"connected_at\": \"string\",\n    \"deauthorized_at\": \"string\"\n  },\n  \"meta\": \"string\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create an onboarding link",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/connected-accounts/{{accountId}}/onboarding-links",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "connected-accounts",
+                "{{accountId}}",
+                "onboarding-links"
+              ],
+              "query": []
+            },
+            "description": "A one-time Kcabor-hosted page where the merchant signs up or logs in, sets up their store, does KYC, adds a\nbank account, accepts the terms and approves your scopes. Send them to `url` straight away: it works once and\nexpires after a few minutes, and minting a new link revokes the earlier unused ones. `return_url` and\n`refresh_url` must match your platform's allowed return URLs. The URL is shown once and never replayed, so an\n`Idempotency-Key` is ignored here. After the merchant returns, retrieve the account: a redirect is not proof.\n\n`POST /v1/connected-accounts/{accountId}/onboarding-links`",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"account_onboarding\",\n  \"return_url\": \"https://example.com/webhooks/kcabor\",\n  \"refresh_url\": \"https://example.com/webhooks/kcabor\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/connected-accounts/{{accountId}}/onboarding-links",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "connected-accounts",
+                    "{{accountId}}",
+                    "onboarding-links"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"object\": \"string\",\n    \"id\": \"string\",\n    \"url\": \"https://example.com/webhooks/kcabor\",\n    \"type\": \"string\",\n    \"expires_at\": \"string\"\n  },\n  \"meta\": \"string\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Redeem a \"Connect with Kcabor\" code",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/connect/oauth/token",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "connect",
+                "oauth",
+                "token"
+              ],
+              "query": []
+            },
+            "description": "After the merchant approves on `/connect/authorize`, Kcabor redirects to your `redirect_uri` with `code` and\nyour `state`. Check `state`, then send the code here with the PKCE `code_verifier` and the exact\n`redirect_uri`, authenticated with your own secret key. A code works once, within 5 minutes, in the key's\nenvironment. The response is the connected account; act for it with the `Kcabor-Account` header.\n\n`POST /v1/connect/oauth/token`",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"string\",\n  \"code_verifier\": \"string\",\n  \"redirect_uri\": \"string\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/connect/oauth/token",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "connect",
+                    "oauth",
+                    "token"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"object\": \"string\",\n    \"environment\": \"test\",\n    \"status\": \"pending\",\n    \"business_type\": \"string\",\n    \"platform_reference\": \"ORDER-1001\",\n    \"business\": {\n      \"id\": \"string\",\n      \"name\": \"Ada Obi\"\n    },\n    \"stores\": [\n      {\n        \"id\": 1,\n        \"name\": \"Ada Obi\",\n        \"status\": \"suspended\",\n        \"catalogue_authority\": false\n      }\n    ],\n    \"scopes\": {\n      \"requested\": [],\n      \"granted\": []\n    },\n    \"fee_payer\": \"account\",\n    \"application_fee\": {\n      \"percent_bps\": 1,\n      \"flat_kobo\": 6\n    },\n    \"capabilities\": {\n      \"store_management\": \"active\",\n      \"marketplace_orders\": \"active\",\n      \"deliveries\": \"active\",\n      \"payouts\": \"active\"\n    },\n    \"requirements\": {\n      \"currently_due\": [\n        \"string\"\n      ],\n      \"eventually_due\": [\n        \"string\"\n      ],\n      \"past_due\": [\n        \"string\"\n      ],\n      \"pending_verification\": [\n        \"string\"\n      ]\n    },\n    \"onboarding_type\": \"string\",\n    \"metadata\": \"string\",\n    \"created_at\": \"string\",\n    \"connected_at\": \"string\",\n    \"deauthorized_at\": \"string\"\n  },\n  \"meta\": \"string\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Advance a test connected account",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sandbox/connected-accounts/{{accountId}}/advance",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sandbox",
+                "connected-accounts",
+                "{{accountId}}",
+                "advance"
+              ],
+              "query": []
+            },
+            "description": "Moves the account to `to` (under_review, active, restricted or rejected), through under_review when needed,\nwith the requirements that status implies. 409 `connected_account_not_advanceable` when the state machine\ndoes not allow the move.\n\n`POST /v1/sandbox/connected-accounts/{accountId}/advance`",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"to\": \"under_review\",\n  \"requirement\": \"account.user\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/sandbox/connected-accounts/{{accountId}}/advance",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "sandbox",
+                    "connected-accounts",
+                    "{{accountId}}",
+                    "advance"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"object\": \"string\",\n    \"environment\": \"test\",\n    \"status\": \"pending\",\n    \"business_type\": \"string\",\n    \"platform_reference\": \"ORDER-1001\",\n    \"business\": {\n      \"id\": \"string\",\n      \"name\": \"Ada Obi\"\n    },\n    \"stores\": [\n      {\n        \"id\": 1,\n        \"name\": \"Ada Obi\",\n        \"status\": \"suspended\",\n        \"catalogue_authority\": false\n      }\n    ],\n    \"scopes\": {\n      \"requested\": [],\n      \"granted\": []\n    },\n    \"fee_payer\": \"account\",\n    \"application_fee\": {\n      \"percent_bps\": 1,\n      \"flat_kobo\": 6\n    },\n    \"capabilities\": {\n      \"store_management\": \"active\",\n      \"marketplace_orders\": \"active\",\n      \"deliveries\": \"active\",\n      \"payouts\": \"active\"\n    },\n    \"requirements\": {\n      \"currently_due\": [\n        \"string\"\n      ],\n      \"eventually_due\": [\n        \"string\"\n      ],\n      \"past_due\": [\n        \"string\"\n      ],\n      \"pending_verification\": [\n        \"string\"\n      ]\n    },\n    \"onboarding_type\": \"string\",\n    \"metadata\": \"string\",\n    \"created_at\": \"string\",\n    \"connected_at\": \"string\",\n    \"deauthorized_at\": \"string\"\n  },\n  \"meta\": \"string\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Simulate the merchant disconnecting",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sandbox/connected-accounts/{{accountId}}/deauthorize-as-merchant",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sandbox",
+                "connected-accounts",
+                "{{accountId}}",
+                "deauthorize-as-merchant"
+              ],
+              "query": []
+            },
+            "description": "As if the merchant revoked your platform in their portal: `account.deauthorized` with `deauthorized_by: account`.\n\n`POST /v1/sandbox/connected-accounts/{accountId}/deauthorize-as-merchant`",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/sandbox/connected-accounts/{{accountId}}/deauthorize-as-merchant",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "sandbox",
+                    "connected-accounts",
+                    "{{accountId}}",
+                    "deauthorize-as-merchant"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"object\": \"string\",\n    \"environment\": \"test\",\n    \"status\": \"pending\",\n    \"business_type\": \"string\",\n    \"platform_reference\": \"ORDER-1001\",\n    \"business\": {\n      \"id\": \"string\",\n      \"name\": \"Ada Obi\"\n    },\n    \"stores\": [\n      {\n        \"id\": 1,\n        \"name\": \"Ada Obi\",\n        \"status\": \"suspended\",\n        \"catalogue_authority\": false\n      }\n    ],\n    \"scopes\": {\n      \"requested\": [],\n      \"granted\": []\n    },\n    \"fee_payer\": \"account\",\n    \"application_fee\": {\n      \"percent_bps\": 1,\n      \"flat_kobo\": 6\n    },\n    \"capabilities\": {\n      \"store_management\": \"active\",\n      \"marketplace_orders\": \"active\",\n      \"deliveries\": \"active\",\n      \"payouts\": \"active\"\n    },\n    \"requirements\": {\n      \"currently_due\": [\n        \"string\"\n      ],\n      \"eventually_due\": [\n        \"string\"\n      ],\n      \"past_due\": [\n        \"string\"\n      ],\n      \"pending_verification\": [\n        \"string\"\n      ]\n    },\n    \"onboarding_type\": \"string\",\n    \"metadata\": \"string\",\n    \"created_at\": \"string\",\n    \"connected_at\": \"string\",\n    \"deauthorized_at\": \"string\"\n  },\n  \"meta\": \"string\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Approve a test account's store",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sandbox/connected-accounts/{{accountId}}/stores/{{store_id}}/approve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sandbox",
+                "connected-accounts",
+                "{{accountId}}",
+                "stores",
+                "{{store_id}}",
+                "approve"
+              ],
+              "query": []
+            },
+            "description": "Sends `store.approved`.\n\n`POST /v1/sandbox/connected-accounts/{accountId}/stores/{storeId}/approve`",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/sandbox/connected-accounts/{{accountId}}/stores/{{store_id}}/approve",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "sandbox",
+                    "connected-accounts",
+                    "{{accountId}}",
+                    "stores",
+                    "{{store_id}}",
+                    "approve"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"object\": \"string\",\n    \"environment\": \"test\",\n    \"status\": \"pending\",\n    \"business_type\": \"string\",\n    \"platform_reference\": \"ORDER-1001\",\n    \"business\": {\n      \"id\": \"string\",\n      \"name\": \"Ada Obi\"\n    },\n    \"stores\": [\n      {\n        \"id\": 1,\n        \"name\": \"Ada Obi\",\n        \"status\": \"suspended\",\n        \"catalogue_authority\": false\n      }\n    ],\n    \"scopes\": {\n      \"requested\": [],\n      \"granted\": []\n    },\n    \"fee_payer\": \"account\",\n    \"application_fee\": {\n      \"percent_bps\": 1,\n      \"flat_kobo\": 6\n    },\n    \"capabilities\": {\n      \"store_management\": \"active\",\n      \"marketplace_orders\": \"active\",\n      \"deliveries\": \"active\",\n      \"payouts\": \"active\"\n    },\n    \"requirements\": {\n      \"currently_due\": [\n        \"string\"\n      ],\n      \"eventually_due\": [\n        \"string\"\n      ],\n      \"past_due\": [\n        \"string\"\n      ],\n      \"pending_verification\": [\n        \"string\"\n      ]\n    },\n    \"onboarding_type\": \"string\",\n    \"metadata\": \"string\",\n    \"created_at\": \"string\",\n    \"connected_at\": \"string\",\n    \"deauthorized_at\": \"string\"\n  },\n  \"meta\": \"string\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Suspend a test account's store",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sandbox/connected-accounts/{{accountId}}/stores/{{store_id}}/suspend",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sandbox",
+                "connected-accounts",
+                "{{accountId}}",
+                "stores",
+                "{{store_id}}",
+                "suspend"
+              ],
+              "query": []
+            },
+            "description": "Sends `store.suspended`.\n\n`POST /v1/sandbox/connected-accounts/{accountId}/stores/{storeId}/suspend`",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/sandbox/connected-accounts/{{accountId}}/stores/{{store_id}}/suspend",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "sandbox",
+                    "connected-accounts",
+                    "{{accountId}}",
+                    "stores",
+                    "{{store_id}}",
+                    "suspend"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"object\": \"string\",\n    \"environment\": \"test\",\n    \"status\": \"pending\",\n    \"business_type\": \"string\",\n    \"platform_reference\": \"ORDER-1001\",\n    \"business\": {\n      \"id\": \"string\",\n      \"name\": \"Ada Obi\"\n    },\n    \"stores\": [\n      {\n        \"id\": 1,\n        \"name\": \"Ada Obi\",\n        \"status\": \"suspended\",\n        \"catalogue_authority\": false\n      }\n    ],\n    \"scopes\": {\n      \"requested\": [],\n      \"granted\": []\n    },\n    \"fee_payer\": \"account\",\n    \"application_fee\": {\n      \"percent_bps\": 1,\n      \"flat_kobo\": 6\n    },\n    \"capabilities\": {\n      \"store_management\": \"active\",\n      \"marketplace_orders\": \"active\",\n      \"deliveries\": \"active\",\n      \"payouts\": \"active\"\n    },\n    \"requirements\": {\n      \"currently_due\": [\n        \"string\"\n      ],\n      \"eventually_due\": [\n        \"string\"\n      ],\n      \"past_due\": [\n        \"string\"\n      ],\n      \"pending_verification\": [\n        \"string\"\n      ]\n    },\n    \"onboarding_type\": \"string\",\n    \"metadata\": \"string\",\n    \"created_at\": \"string\",\n    \"connected_at\": \"string\",\n    \"deauthorized_at\": \"string\"\n  },\n  \"meta\": \"string\"\n}"
             }
           ]
         }
@@ -3304,6 +4401,2098 @@
               "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"object\": \"string\",\n    \"environment\": \"test\",\n    \"status\": \"string\",\n    \"order_status\": \"string\",\n    \"payment_method\": \"string\",\n    \"payment_status\": \"string\",\n    \"payment_url\": \"https://example.com/webhooks/kcabor\",\n    \"store\": {\n      \"id\": \"string\",\n      \"object\": \"string\",\n      \"name\": \"Ada Obi\",\n      \"description\": \"Call on arrival\",\n      \"type\": \"string\",\n      \"is_open\": false,\n      \"delivery\": false,\n      \"pickup\": false,\n      \"address\": \"12 Admiralty Way, Lekki Phase 1, Lagos\",\n      \"location\": {\n        \"lat\": 6.4474,\n        \"lng\": 3.4733\n      },\n      \"logo_url\": \"https://example.com/webhooks/kcabor\"\n    },\n    \"amount\": {\n      \"total\": 1,\n      \"currency\": \"string\"\n    },\n    \"quote_id\": \"{{quote_id}}\",\n    \"auto_approved\": false,\n    \"confirmation\": {\n      \"code\": \"string\",\n      \"expires_at\": \"string\",\n      \"message\": \"string\"\n    },\n    \"kcabor_order\": {\n      \"code\": \"string\",\n      \"tracking_url\": \"https://example.com/webhooks/kcabor\",\n      \"driver\": {\n        \"name\": \"Ada Obi\"\n      }\n    },\n    \"failure_message\": \"string\",\n    \"created_at\": \"string\",\n    \"confirmed_at\": \"string\"\n  },\n  \"meta\": \"string\"\n}"
             }
           ]
+        },
+        {
+          "name": "Price a trip for the customer (rides:book): every vehicle type with the customer's own discount",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customer/ride-quotes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customer",
+                "ride-quotes"
+              ],
+              "query": []
+            },
+            "description": "\n\n`POST /v1/customer/ride-quotes`",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pickup\": {\n    \"address_id\": 1,\n    \"lat\": 6.4474,\n    \"lng\": 3.4733,\n    \"address\": \"12 Admiralty Way, Lekki Phase 1, Lagos\"\n  },\n  \"dropoff\": {\n    \"address_id\": 1,\n    \"lat\": 6.4474,\n    \"lng\": 3.4733,\n    \"address\": \"12 Admiralty Way, Lekki Phase 1, Lagos\"\n  },\n  \"stops\": [\n    \"string\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "201 example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/customer/ride-quotes",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "ride-quotes"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"object\": \"string\",\n    \"environment\": \"test\",\n    \"options\": [\n      \"string\"\n    ],\n    \"payment_methods\": [\n      {\n        \"method\": \"string\",\n        \"available\": false\n      }\n    ],\n    \"currency\": \"string\",\n    \"expires_at\": \"string\"\n  },\n  \"meta\": \"string\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /customer/ride-quotes/{quote}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customer/ride-quotes/{{customer_quote_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customer",
+                "ride-quotes",
+                "{{customer_quote_id}}"
+              ],
+              "query": []
+            },
+            "description": "\n\n`GET /v1/customer/ride-quotes/{quote}`",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/customer/ride-quotes/{{customer_quote_id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "ride-quotes",
+                    "{{customer_quote_id}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"object\": \"string\",\n    \"environment\": \"test\",\n    \"options\": [\n      \"string\"\n    ],\n    \"payment_methods\": [\n      {\n        \"method\": \"string\",\n        \"available\": false\n      }\n    ],\n    \"currency\": \"string\",\n    \"expires_at\": \"string\"\n  },\n  \"meta\": \"string\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Book a quoted ride (rides:book; wallet also needs wallet:pay). Idempotency-Key required. Card: placed with a\npayment_url. Wallet and cash: requires_confirmation unless within the customer's limit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customer/rides",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customer",
+                "rides"
+              ],
+              "query": []
+            },
+            "description": "\n\n`POST /v1/customer/rides`",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quote_id\": \"{{quote_id}}\",\n  \"vehicle_type_id\": 1,\n  \"payment_method\": \"wallet\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "201 example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/customer/rides",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "rides"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": [],\n  \"meta\": \"string\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /customer/rides",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customer/rides",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customer",
+                "rides"
+              ],
+              "query": []
+            },
+            "description": "\n\n`GET /v1/customer/rides`",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/customer/rides",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "rides"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": [\n    \"string\"\n  ],\n  \"meta\": \"string\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Status, driver and tracking link of a ride this app booked (rides:book)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customer/rides/{{ride}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customer",
+                "rides",
+                "{{ride}}"
+              ],
+              "query": []
+            },
+            "description": "\n\n`GET /v1/customer/rides/{ride}`",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/customer/rides/{{ride}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "rides",
+                    "{{ride}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": [],\n  \"meta\": \"string\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "POST /customer/rides/{ride}/confirmation-link",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customer/rides/{{ride}}/confirmation-link",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customer",
+                "rides",
+                "{{ride}}",
+                "confirmation-link"
+              ],
+              "query": []
+            },
+            "description": "\n\n`POST /v1/customer/rides/{ride}/confirmation-link`",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/customer/rides/{{ride}}/confirmation-link",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "rides",
+                    "{{ride}}",
+                    "confirmation-link"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": [],\n  \"meta\": \"string\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Cancel by the app's taxi rules; never once the trip has started (rides:book)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customer/rides/{{ride}}/cancel",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customer",
+                "rides",
+                "{{ride}}",
+                "cancel"
+              ],
+              "query": []
+            },
+            "description": "\n\n`POST /v1/customer/rides/{ride}/cancel`",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Customer asked to cancel\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/customer/rides/{{ride}}/cancel",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "rides",
+                    "{{ride}}",
+                    "cancel"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": [],\n  \"meta\": \"string\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Sandbox only: confirm as the customer (`confirmed`), or move a test ride, bill or errand along\n(rides: searching…completed; bills: completed|failed; errands: pending…delivered, or `overspend` while purchasing)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customer/sandbox/rides/{{id}}/advance",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customer",
+                "sandbox",
+                "rides",
+                "{{id}}",
+                "advance"
+              ],
+              "query": []
+            },
+            "description": "\n\n`POST /v1/customer/sandbox/rides/{id}/advance`",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"string\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/customer/sandbox/rides/{{id}}/advance",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "sandbox",
+                    "rides",
+                    "{{id}}",
+                    "advance"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": \"string\",\n  \"meta\": \"string\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Bill services the customer can buy (bills:pay)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customer/bills/services",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customer",
+                "bills",
+                "services"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "string",
+                  "description": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "\n\n`GET /v1/customer/bills/services`",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/customer/bills/services",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "bills",
+                    "services"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": [\n    {\n      \"object\": \"string\",\n      \"service_id\": \"string\",\n      \"name\": \"Ada Obi\",\n      \"category\": \"string\",\n      \"logo_url\": \"https://example.com/webhooks/kcabor\",\n      \"description\": \"Call on arrival\",\n      \"min_amount\": 1,\n      \"max_amount\": 1,\n      \"needs_customer_id\": false,\n      \"needs_validation\": false,\n      \"has_plans\": false,\n      \"sold_by_quantity\": false\n    }\n  ],\n  \"meta\": \"string\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Plans of a service at the customer's price in kobo (bills:pay)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customer/bills/services/{{service}}/plans",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customer",
+                "bills",
+                "services",
+                "{{service}}",
+                "plans"
+              ],
+              "query": []
+            },
+            "description": "\n\n`GET /v1/customer/bills/services/{service}/plans`",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/customer/bills/services/{{service}}/plans",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "bills",
+                    "services",
+                    "{{service}}",
+                    "plans"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": [\n    {\n      \"object\": \"string\",\n      \"variation_code\": \"string\",\n      \"name\": \"Ada Obi\",\n      \"group\": \"string\",\n      \"validity\": \"string\",\n      \"data_value\": \"string\",\n      \"fixed_price\": false,\n      \"price\": 1\n    }\n  ],\n  \"meta\": \"string\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Check a meter, smartcard or JAMB profile number before buying (bills:pay)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customer/bills/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customer",
+                "bills",
+                "validate"
+              ],
+              "query": []
+            },
+            "description": "\n\n`POST /v1/customer/bills/validate`",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"service_id\": \"string\",\n  \"customer_id\": \"string\",\n  \"type\": \"prepaid\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/customer/bills/validate",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "bills",
+                    "validate"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {},\n  \"meta\": \"string\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Buy a bill (bills:pay + wallet:pay). Idempotency-Key required. ALWAYS requires_confirmation: the customer\napproves every bill with the transaction PIN",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customer/bills",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customer",
+                "bills"
+              ],
+              "query": []
+            },
+            "description": "\n\n`POST /v1/customer/bills`",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"service_id\": \"string\",\n  \"variation_code\": \"string\",\n  \"amount\": 100,\n  \"customer_id\": \"string\",\n  \"phone\": \"+2348012345678\",\n  \"type\": \"prepaid\",\n  \"subscription_type\": \"change\",\n  \"quantity\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "201 example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/customer/bills",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "bills"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": [],\n  \"meta\": \"string\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /customer/bills",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customer/bills",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customer",
+                "bills"
+              ],
+              "query": []
+            },
+            "description": "\n\n`GET /v1/customer/bills`",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/customer/bills",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "bills"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": [\n    \"string\"\n  ],\n  \"meta\": \"string\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Status of a bill this app bought; the token / PIN only once completed (bills:pay)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customer/bills/{{bill}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customer",
+                "bills",
+                "{{bill}}"
+              ],
+              "query": []
+            },
+            "description": "\n\n`GET /v1/customer/bills/{bill}`",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/customer/bills/{{bill}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "bills",
+                    "{{bill}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": [],\n  \"meta\": \"string\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "POST /customer/bills/{bill}/confirmation-link",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customer/bills/{{bill}}/confirmation-link",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customer",
+                "bills",
+                "{{bill}}",
+                "confirmation-link"
+              ],
+              "query": []
+            },
+            "description": "\n\n`POST /v1/customer/bills/{bill}/confirmation-link`",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/customer/bills/{{bill}}/confirmation-link",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "bills",
+                    "{{bill}}",
+                    "confirmation-link"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": [],\n  \"meta\": \"string\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Sandbox only: confirm as the customer (`confirmed`), or move a test ride, bill or errand along\n(rides: searching…completed; bills: completed|failed; errands: pending…delivered, or `overspend` while purchasing)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customer/sandbox/bills/{{id}}/advance",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customer",
+                "sandbox",
+                "bills",
+                "{{id}}",
+                "advance"
+              ],
+              "query": []
+            },
+            "description": "\n\n`POST /v1/customer/sandbox/bills/{id}/advance`",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"string\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/customer/sandbox/bills/{{id}}/advance",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "sandbox",
+                    "bills",
+                    "{{id}}",
+                    "advance"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": \"string\",\n  \"meta\": \"string\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /customer/errand-types",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customer/errand-types",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customer",
+                "errand-types"
+              ],
+              "query": []
+            },
+            "description": "\n\n`GET /v1/customer/errand-types`",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/customer/errand-types",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "errand-types"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": [\n    {\n      \"object\": \"string\",\n      \"id\": 1,\n      \"slug\": \"string\",\n      \"name\": \"Ada Obi\",\n      \"description\": \"Call on arrival\",\n      \"requires_purchase\": false,\n      \"payment_methods\": []\n    }\n  ],\n  \"meta\": \"string\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Price an errand for the customer (errands:send). Item estimates in kobo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customer/errand-quotes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customer",
+                "errand-quotes"
+              ],
+              "query": []
+            },
+            "description": "\n\n`POST /v1/customer/errand-quotes`",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pickup\": {\n    \"address_id\": 1,\n    \"lat\": 6.4474,\n    \"lng\": 3.4733,\n    \"address\": \"12 Admiralty Way, Lekki Phase 1, Lagos\"\n  },\n  \"dropoff\": {\n    \"address_id\": 1,\n    \"lat\": 6.4474,\n    \"lng\": 3.4733,\n    \"address\": \"12 Admiralty Way, Lekki Phase 1, Lagos\"\n  },\n  \"errand_type\": \"string\",\n  \"items\": [\n    {\n      \"name\": \"Ada Obi\",\n      \"quantity\": \"string\",\n      \"estimated_price\": 0\n    }\n  ],\n  \"task_description\": \"Call on arrival\",\n  \"special_instructions\": \"Call on arrival\",\n  \"delivery_method\": \"motorcycle\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "201 example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/customer/errand-quotes",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "errand-quotes"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"object\": \"string\",\n    \"environment\": \"test\",\n    \"type\": \"string\",\n    \"amount\": [],\n    \"payment_methods\": [],\n    \"requires_customer_confirmation\": false,\n    \"expires_at\": \"string\"\n  },\n  \"meta\": \"string\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /customer/errand-quotes/{quote}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customer/errand-quotes/{{customer_quote_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customer",
+                "errand-quotes",
+                "{{customer_quote_id}}"
+              ],
+              "query": []
+            },
+            "description": "\n\n`GET /v1/customer/errand-quotes/{quote}`",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/customer/errand-quotes/{{customer_quote_id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "errand-quotes",
+                    "{{customer_quote_id}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"object\": \"string\",\n    \"environment\": \"test\",\n    \"type\": \"string\",\n    \"amount\": [],\n    \"payment_methods\": [],\n    \"requires_customer_confirmation\": false,\n    \"expires_at\": \"string\"\n  },\n  \"meta\": \"string\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Send a quoted errand (errands:send). Idempotency-Key required. Buy & Deliver errands are wallet only (escrow)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customer/errands",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customer",
+                "errands"
+              ],
+              "query": []
+            },
+            "description": "\n\n`POST /v1/customer/errands`",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quote_id\": \"{{quote_id}}\",\n  \"payment_method\": \"wallet\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "201 example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/customer/errands",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "errands"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": [],\n  \"meta\": \"string\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /customer/errands",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customer/errands",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customer",
+                "errands"
+              ],
+              "query": []
+            },
+            "description": "\n\n`GET /v1/customer/errands`",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/customer/errands",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "errands"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": [\n    \"string\"\n  ],\n  \"meta\": \"string\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "An errand (`cerr_…`) or an overspend answer (`cosp_…`) this app opened (errands:send)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customer/errands/{{errand}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customer",
+                "errands",
+                "{{errand}}"
+              ],
+              "query": []
+            },
+            "description": "\n\n`GET /v1/customer/errands/{errand}`",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/customer/errands/{{errand}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "errands",
+                    "{{errand}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": [],\n  \"meta\": \"string\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "POST /customer/errands/{errand}/confirmation-link",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customer/errands/{{errand}}/confirmation-link",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customer",
+                "errands",
+                "{{errand}}",
+                "confirmation-link"
+              ],
+              "query": []
+            },
+            "description": "\n\n`POST /v1/customer/errands/{errand}/confirmation-link`",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/customer/errands/{{errand}}/confirmation-link",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "errands",
+                    "{{errand}}",
+                    "confirmation-link"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": [],\n  \"meta\": \"string\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "POST /customer/errands/{errand}/cancel",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customer/errands/{{errand}}/cancel",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customer",
+                "errands",
+                "{{errand}}",
+                "cancel"
+              ],
+              "query": []
+            },
+            "description": "\n\n`POST /v1/customer/errands/{errand}/cancel`",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Customer asked to cancel\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/customer/errands/{{errand}}/cancel",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "errands",
+                    "{{errand}}",
+                    "cancel"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": [],\n  \"meta\": \"string\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Ask the customer to approve or dispute a receipt above the escrow (errands:send). Idempotency-Key required.\nNever decided by the app: returns a `cosp_…` action that requires_confirmation by the customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customer/errands/{{errand}}/overspend",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customer",
+                "errands",
+                "{{errand}}",
+                "overspend"
+              ],
+              "query": []
+            },
+            "description": "\n\n`POST /v1/customer/errands/{errand}/overspend`",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"approve\",\n  \"reason\": \"Customer asked to cancel\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "201 example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/customer/errands/{{errand}}/overspend",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "errands",
+                    "{{errand}}",
+                    "overspend"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": [],\n  \"meta\": \"string\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Sandbox only: confirm as the customer (`confirmed`), or move a test ride, bill or errand along\n(rides: searching…completed; bills: completed|failed; errands: pending…delivered, or `overspend` while purchasing)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customer/sandbox/errands/{{id}}/advance",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "customer",
+                "sandbox",
+                "errands",
+                "{{id}}",
+                "advance"
+              ],
+              "query": []
+            },
+            "description": "\n\n`POST /v1/customer/sandbox/errands/{id}/advance`",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"string\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customer_access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/customer/sandbox/errands/{{id}}/advance",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "customer",
+                    "sandbox",
+                    "errands",
+                    "{{id}}",
+                    "advance"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": \"string\",\n  \"meta\": \"string\"\n}"
+            }
+          ]
         }
       ]
     },
@@ -3318,6 +6507,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               },
               {
                 "key": "Content-Type",
@@ -3356,6 +6551,12 @@
                     "value": "application/json"
                   },
                   {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
+                  },
+                  {
                     "key": "Content-Type",
                     "value": "application/json"
                   }
@@ -3391,6 +6592,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               }
             ],
             "url": {
@@ -3451,6 +6658,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   }
                 ],
                 "url": {
@@ -3484,6 +6697,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               },
               {
                 "key": "Content-Type",
@@ -3522,6 +6741,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   },
                   {
                     "key": "Content-Type",
@@ -3563,6 +6788,12 @@
                 "value": "application/json"
               },
               {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
+              },
+              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -3599,6 +6830,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   },
                   {
                     "key": "Content-Type",
@@ -3640,6 +6877,12 @@
                 "value": "application/json"
               },
               {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
+              },
+              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -3676,6 +6919,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   },
                   {
                     "key": "Content-Type",
@@ -3717,6 +6966,12 @@
                 "value": "application/json"
               },
               {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
+              },
+              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -3753,6 +7008,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   },
                   {
                     "key": "Content-Type",
@@ -3792,6 +7053,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               }
             ],
             "url": {
@@ -3816,6 +7083,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   }
                 ],
                 "url": {
@@ -3850,6 +7123,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               }
             ],
             "url": {
@@ -3875,6 +7154,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   }
                 ],
                 "url": {
@@ -3910,6 +7195,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               }
             ],
             "url": {
@@ -3935,6 +7226,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   }
                 ],
                 "url": {
@@ -3970,6 +7267,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               }
             ],
             "url": {
@@ -3995,6 +7298,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   }
                 ],
                 "url": {
@@ -4037,6 +7346,12 @@
                 "value": "application/json"
               },
               {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
+              },
+              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -4054,7 +7369,7 @@
             "description": "One pickup and 1 to N drop-offs (coordinates required). Returns the price breakdown in kobo, an ETA,\nthe delivery tiers on offer and `expires_at` (the admin quote lifetime, 15 minutes by default).\n\n`POST /v1/delivery-quotes`",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"pickup\": {\n    \"address\": \"12 Adeola Odeku, Victoria Island, Lagos\",\n    \"lat\": 6.4311,\n    \"lng\": 3.4208,\n    \"contact\": {\n      \"name\": \"Ada Obi\",\n      \"phone\": \"+2348012345678\"\n    },\n    \"instructions\": \"Call on arrival\"\n  },\n  \"dropoffs\": [\n    {\n      \"address\": \"12 Admiralty Way, Lekki Phase 1, Lagos\",\n      \"lat\": 6.4474,\n      \"lng\": 3.4733,\n      \"contact\": {\n        \"name\": \"Ada Obi\",\n        \"phone\": \"+2348012345678\",\n        \"email\": \"ada@example.com\"\n      },\n      \"instructions\": \"Call on arrival\"\n    }\n  ],\n  \"package\": {\n    \"type_id\": 1,\n    \"description\": \"Two pairs of shoes\",\n    \"weight_kg\": 0,\n    \"value\": 0,\n    \"insurance\": false\n  },\n  \"delivery_method\": \"motorcycle\",\n  \"scheduled_for\": \"2026-12-01T09:30:00Z\",\n  \"cash_on_delivery\": {\n    \"amount\": 1\n  }\n}",
+              "raw": "{\n  \"pickup\": {\n    \"address\": \"12 Adeola Odeku, Victoria Island, Lagos\",\n    \"lat\": 6.4311,\n    \"lng\": 3.4208,\n    \"contact\": {\n      \"name\": \"Ada Obi\",\n      \"phone\": \"+2348012345678\"\n    },\n    \"instructions\": \"Call on arrival\"\n  },\n  \"dropoffs\": [\n    {\n      \"address\": \"12 Admiralty Way, Lekki Phase 1, Lagos\",\n      \"lat\": 6.4474,\n      \"lng\": 3.4733,\n      \"contact\": {\n        \"name\": \"Ada Obi\",\n        \"phone\": \"+2348012345678\",\n        \"email\": \"ada@example.com\"\n      },\n      \"instructions\": \"Call on arrival\"\n    }\n  ],\n  \"package\": {\n    \"type_id\": 1,\n    \"description\": \"Two pairs of shoes\",\n    \"weight_kg\": 0,\n    \"value\": 0,\n    \"insurance\": false\n  },\n  \"delivery_method\": \"motorcycle\",\n  \"scheduled_for\": \"2026-12-01T09:30:00Z\",\n  \"cash_on_delivery\": {\n    \"amount\": 1\n  },\n  \"application_fee\": 0\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -4071,6 +7386,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   },
                   {
                     "key": "Content-Type",
@@ -4108,6 +7429,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               }
             ],
             "url": {
@@ -4132,6 +7459,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   }
                 ],
                 "url": {
@@ -4154,7 +7487,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"object\": \"string\",\n    \"environment\": \"test\",\n    \"currency\": \"string\",\n    \"amount\": {\n      \"delivery_fee\": 1,\n      \"package_fee\": 1,\n      \"tax\": 1,\n      \"service_fees\": 1,\n      \"levies\": 1,\n      \"insurance\": 1,\n      \"volume_discount\": 1,\n      \"platform_fee\": 6,\n      \"cod_fee\": 1,\n      \"total\": 1\n    },\n    \"total\": 1,\n    \"distance_m\": 1,\n    \"eta_minutes\": 1,\n    \"delivery_method\": \"motorcycle\",\n    \"available_tiers\": [\n      {\n        \"method\": \"string\",\n        \"multiplier\": 1,\n        \"max_km\": \"string\"\n      }\n    ],\n    \"cash_on_delivery\": {\n      \"amount\": 1,\n      \"fee\": 1\n    },\n    \"scheduled_for\": \"string\",\n    \"used\": false,\n    \"expires_at\": \"string\",\n    \"created_at\": \"string\"\n  },\n  \"meta\": {\n    \"request_id\": \"string\"\n  }\n}"
+              "body": "{\n  \"data\": [],\n  \"meta\": {\n    \"request_id\": \"string\"\n  }\n}"
             }
           ]
         }
@@ -5092,6 +8425,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               }
             ],
             "url": {
@@ -5120,6 +8459,12 @@
                   "value": "string",
                   "description": "Only events of this type, e.g. delivery.delivered.",
                   "disabled": true
+                },
+                {
+                  "key": "account",
+                  "value": "string",
+                  "description": "Platforms: only events about this connected account (acct_...).",
+                  "disabled": true
                 }
               ]
             },
@@ -5134,6 +8479,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   }
                 ],
                 "url": {
@@ -5167,6 +8518,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               }
             ],
             "url": {
@@ -5191,6 +8548,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   }
                 ],
                 "url": {
@@ -6143,6 +9506,12 @@
                 "value": "application/json"
               },
               {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
+              },
+              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -6180,6 +9549,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   },
                   {
                     "key": "Content-Type",
@@ -6225,6 +9600,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               }
             ],
             "url": {
@@ -6263,6 +9644,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   }
                 ],
                 "url": {
@@ -6298,6 +9685,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               }
             ],
             "url": {
@@ -6323,6 +9716,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   }
                 ],
                 "url": {
@@ -6358,6 +9757,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               }
             ],
             "url": {
@@ -6396,6 +9801,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   }
                 ],
                 "url": {
@@ -6436,6 +9847,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               }
             ],
             "url": {
@@ -6492,6 +9909,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   }
                 ],
                 "url": {
@@ -6527,6 +9950,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               }
             ],
             "url": {
@@ -6553,6 +9982,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   }
                 ],
                 "url": {
@@ -6589,6 +10024,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               }
             ],
             "url": {
@@ -6616,6 +10057,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   }
                 ],
                 "url": {
@@ -6653,6 +10100,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               },
               {
                 "key": "Content-Type",
@@ -6693,6 +10146,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   },
                   {
                     "key": "Content-Type",
@@ -6736,6 +10195,12 @@
                 "value": "application/json"
               },
               {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
+              },
+              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -6774,6 +10239,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   },
                   {
                     "key": "Content-Type",
@@ -6817,6 +10288,12 @@
                 "value": "application/json"
               },
               {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
+              },
+              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -6855,6 +10332,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   },
                   {
                     "key": "Content-Type",
@@ -6898,6 +10381,12 @@
                 "value": "application/json"
               },
               {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
+              },
+              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -6936,6 +10425,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   },
                   {
                     "key": "Content-Type",
@@ -6979,6 +10474,12 @@
                 "value": "application/json"
               },
               {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
+              },
+              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -6997,10 +10498,10 @@
               ],
               "query": []
             },
-            "description": "Before the order is `ready`, take items off (`remove`), lower a quantity (`reduce`) or swap an item for\nanother product of your store (`substitute`), for example when something is out of stock. Changes can only\nmake the order cheaper or keep it the same: a substitute that costs more than the item it replaces answers\n409 `adjustment_increases_total` (customers cannot yet approve paying more; remove the item or call them).\n\nMoney: a paid order gets the difference back in the customer's Kcabor wallet at once (`settlement`\n`wallet_refund`, `refund.amount` in kobo); an order paid in cash at the door simply has a lower total\n(`reduced_before_payment`). Your item sales, commission and earning are worked out on the new total. The\ncustomer is notified and `order.adjusted` is sent with the adjustment in `data.adjustment`. Stock of removed\nitems is not put back (set it with the stock endpoints); a substitute's tracked stock goes down.\n\nRefusals: 409 `order_not_adjustable` (ready or later, every item removed, inventory picking started, or a\ncompany-paid order), 409 `substitution_not_allowed` (the customer chose no substitutions), 409\n`order_awaiting_payment`, 404 for an unknown `line_id` or substitute. Send an `Idempotency-Key`.\n\n`POST /v1/stores/{storeId}/orders/{orderId}/adjust`",
+            "description": "Before the order is `ready`, take items off (`remove`), lower a quantity (`reduce`) or swap an item for\nanother product of your store (`substitute`), for example when something is out of stock. A substitute that\ncosts more is not applied: send it as the only change and it goes to the customer to approve (the adjustment\ncomes back with `status` `pending_customer` and `customer_approval`, and `order.adjustment_pending` is sent).\nUntil they answer (or `customer_approval.expires_at` passes) the line is held and the order cannot be marked\nready; the answer is `order.adjustment_approved` / `declined` / `expired`. Optional `original_available` says\nwhether you can still send the original if they decline (otherwise it is removed and refunded).\n\nMoney: a paid order gets the difference back in the customer's Kcabor wallet at once (`settlement`\n`wallet_refund`, `refund.amount` in kobo); an order paid in cash at the door simply has a lower total\n(`reduced_before_payment`). Your item sales, commission and earning are worked out on the new total. The\ncustomer is notified and `order.adjusted` is sent with the adjustment in `data.adjustment`. Stock of removed\nitems is not put back (set it with the stock endpoints); a substitute's tracked stock goes down.\n\nRefusals: 409 `order_not_adjustable` (ready or later, every item removed, inventory picking started, or a\ncompany-paid order), 409 `substitution_not_allowed` (the customer chose no substitutions), 409\n`order_awaiting_payment`, 404 for an unknown `line_id` or substitute. Send an `Idempotency-Key`.\n\n`POST /v1/stores/{storeId}/orders/{orderId}/adjust`",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"reason\": \"out_of_stock\",\n  \"note\": \"string\",\n  \"changes\": [\n    {\n      \"line_id\": 1,\n      \"action\": \"remove\",\n      \"quantity\": 1,\n      \"substitute_product_id\": \"string\"\n    }\n  ]\n}",
+              "raw": "{\n  \"reason\": \"out_of_stock\",\n  \"note\": \"string\",\n  \"changes\": [\n    {\n      \"line_id\": 1,\n      \"action\": \"remove\",\n      \"quantity\": 1,\n      \"substitute_product_id\": \"string\"\n    }\n  ],\n  \"original_available\": false\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -7017,6 +10518,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   },
                   {
                     "key": "Content-Type",
@@ -7060,6 +10567,12 @@
                 "value": "application/json"
               },
               {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
+              },
+              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -7097,6 +10610,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   },
                   {
                     "key": "Content-Type",
@@ -7139,6 +10658,12 @@
                 "value": "application/json"
               },
               {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
+              },
+              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -7178,6 +10703,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   },
                   {
                     "key": "Content-Type",
@@ -7225,6 +10756,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               }
             ],
             "url": {
@@ -7248,6 +10785,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   }
                 ],
                 "url": {
@@ -7281,6 +10824,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               }
             ],
             "url": {
@@ -7305,6 +10854,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   }
                 ],
                 "url": {
@@ -7339,6 +10894,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               },
               {
                 "key": "Content-Type",
@@ -7378,6 +10939,12 @@
                     "value": "application/json"
                   },
                   {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
+                  },
+                  {
                     "key": "Content-Type",
                     "value": "application/json"
                   }
@@ -7414,6 +10981,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               }
             ],
             "url": {
@@ -7439,6 +11012,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   }
                 ],
                 "url": {
@@ -7474,6 +11053,12 @@
               {
                 "key": "Accept",
                 "value": "application/json"
+              },
+              {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
               },
               {
                 "key": "Content-Type",
@@ -7512,6 +11097,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   },
                   {
                     "key": "Content-Type",
@@ -7553,6 +11144,12 @@
                 "value": "application/json"
               },
               {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
+              },
+              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -7589,6 +11186,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   },
                   {
                     "key": "Content-Type",
@@ -7630,6 +11233,12 @@
                 "value": "application/json"
               },
               {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
+              },
+              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -7666,6 +11275,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   },
                   {
                     "key": "Content-Type",
@@ -7707,6 +11322,12 @@
                 "value": "application/json"
               },
               {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
+              },
+              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -7743,6 +11364,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   },
                   {
                     "key": "Content-Type",
@@ -7784,6 +11411,12 @@
                 "value": "application/json"
               },
               {
+                "key": "Kcabor-Account",
+                "value": "{{kcabor_account}}",
+                "disabled": true,
+                "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
+              },
+              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -7820,6 +11453,12 @@
                   {
                     "key": "Accept",
                     "value": "application/json"
+                  },
+                  {
+                    "key": "Kcabor-Account",
+                    "value": "{{kcabor_account}}",
+                    "disabled": true,
+                    "description": "Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable."
                   },
                   {
                     "key": "Content-Type",
@@ -7908,7 +11547,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": [\n    {\n      \"id\": \"string\",\n      \"object\": \"string\",\n      \"url\": \"https://example.com/webhooks/kcabor\",\n      \"description\": \"Call on arrival\",\n      \"environment\": \"test\",\n      \"events\": [\n        \"string\"\n      ],\n      \"status\": \"enabled\",\n      \"disabled_reason\": \"Customer asked to cancel\",\n      \"secret\": \"string\",\n      \"created_at\": \"string\",\n      \"updated_at\": \"string\"\n    }\n  ],\n  \"meta\": {\n    \"has_more\": false,\n    \"request_id\": \"string\"\n  }\n}"
+              "body": "{\n  \"data\": [\n    {\n      \"id\": \"string\",\n      \"object\": \"string\",\n      \"url\": \"https://example.com/webhooks/kcabor\",\n      \"description\": \"Call on arrival\",\n      \"environment\": \"test\",\n      \"events\": [\n        \"string\"\n      ],\n      \"status\": \"enabled\",\n      \"connect\": false,\n      \"disabled_reason\": \"Customer asked to cancel\",\n      \"secret\": \"string\",\n      \"created_at\": \"string\",\n      \"updated_at\": \"string\"\n    }\n  ],\n  \"meta\": {\n    \"has_more\": false,\n    \"request_id\": \"string\"\n  }\n}"
             }
           ]
         },
@@ -7939,7 +11578,7 @@
             "description": "The response carries the signing `secret` (whsec_...). It is shown only here, so store it now.\n\n`POST /v1/webhook-endpoints`",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"url\": \"https://example.com/webhooks/kcabor\",\n  \"events\": [\n    \"string\"\n  ],\n  \"description\": \"Call on arrival\"\n}",
+              "raw": "{\n  \"url\": \"https://example.com/webhooks/kcabor\",\n  \"events\": [\n    \"string\"\n  ],\n  \"description\": \"Call on arrival\",\n  \"connect\": false\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -7981,7 +11620,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"object\": \"string\",\n    \"url\": \"https://example.com/webhooks/kcabor\",\n    \"description\": \"Call on arrival\",\n    \"environment\": \"test\",\n    \"events\": [\n      \"string\"\n    ],\n    \"status\": \"enabled\",\n    \"disabled_reason\": \"Customer asked to cancel\",\n    \"secret\": \"string\",\n    \"created_at\": \"string\",\n    \"updated_at\": \"string\"\n  },\n  \"meta\": {\n    \"request_id\": \"string\"\n  }\n}"
+              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"object\": \"string\",\n    \"url\": \"https://example.com/webhooks/kcabor\",\n    \"description\": \"Call on arrival\",\n    \"environment\": \"test\",\n    \"events\": [\n      \"string\"\n    ],\n    \"status\": \"enabled\",\n    \"connect\": false,\n    \"disabled_reason\": \"Customer asked to cancel\",\n    \"secret\": \"string\",\n    \"created_at\": \"string\",\n    \"updated_at\": \"string\"\n  },\n  \"meta\": {\n    \"request_id\": \"string\"\n  }\n}"
             }
           ]
         },
@@ -8039,7 +11678,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"object\": \"string\",\n    \"url\": \"https://example.com/webhooks/kcabor\",\n    \"description\": \"Call on arrival\",\n    \"environment\": \"test\",\n    \"events\": [\n      \"string\"\n    ],\n    \"status\": \"enabled\",\n    \"disabled_reason\": \"Customer asked to cancel\",\n    \"secret\": \"string\",\n    \"created_at\": \"string\",\n    \"updated_at\": \"string\"\n  },\n  \"meta\": {\n    \"request_id\": \"string\"\n  }\n}"
+              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"object\": \"string\",\n    \"url\": \"https://example.com/webhooks/kcabor\",\n    \"description\": \"Call on arrival\",\n    \"environment\": \"test\",\n    \"events\": [\n      \"string\"\n    ],\n    \"status\": \"enabled\",\n    \"connect\": false,\n    \"disabled_reason\": \"Customer asked to cancel\",\n    \"secret\": \"string\",\n    \"created_at\": \"string\",\n    \"updated_at\": \"string\"\n  },\n  \"meta\": {\n    \"request_id\": \"string\"\n  }\n}"
             }
           ]
         },
@@ -8071,7 +11710,7 @@
             "description": "\n\n`PATCH /v1/webhook-endpoints/{endpointId}`",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"url\": \"https://example.com/webhooks/kcabor\",\n  \"events\": [\n    \"string\"\n  ],\n  \"description\": \"Call on arrival\",\n  \"enabled\": false\n}",
+              "raw": "{\n  \"url\": \"https://example.com/webhooks/kcabor\",\n  \"events\": [\n    \"string\"\n  ],\n  \"description\": \"Call on arrival\",\n  \"connect\": false,\n  \"enabled\": false\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -8114,7 +11753,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"object\": \"string\",\n    \"url\": \"https://example.com/webhooks/kcabor\",\n    \"description\": \"Call on arrival\",\n    \"environment\": \"test\",\n    \"events\": [\n      \"string\"\n    ],\n    \"status\": \"enabled\",\n    \"disabled_reason\": \"Customer asked to cancel\",\n    \"secret\": \"string\",\n    \"created_at\": \"string\",\n    \"updated_at\": \"string\"\n  },\n  \"meta\": {\n    \"request_id\": \"string\"\n  }\n}"
+              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"object\": \"string\",\n    \"url\": \"https://example.com/webhooks/kcabor\",\n    \"description\": \"Call on arrival\",\n    \"environment\": \"test\",\n    \"events\": [\n      \"string\"\n    ],\n    \"status\": \"enabled\",\n    \"connect\": false,\n    \"disabled_reason\": \"Customer asked to cancel\",\n    \"secret\": \"string\",\n    \"created_at\": \"string\",\n    \"updated_at\": \"string\"\n  },\n  \"meta\": {\n    \"request_id\": \"string\"\n  }\n}"
             }
           ]
         },
@@ -8326,7 +11965,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"object\": \"string\",\n    \"url\": \"https://example.com/webhooks/kcabor\",\n    \"description\": \"Call on arrival\",\n    \"environment\": \"test\",\n    \"events\": [\n      \"string\"\n    ],\n    \"status\": \"enabled\",\n    \"disabled_reason\": \"Customer asked to cancel\",\n    \"secret\": \"string\",\n    \"created_at\": \"string\",\n    \"updated_at\": \"string\"\n  },\n  \"meta\": {\n    \"request_id\": \"string\"\n  }\n}"
+              "body": "{\n  \"data\": {\n    \"id\": \"string\",\n    \"object\": \"string\",\n    \"url\": \"https://example.com/webhooks/kcabor\",\n    \"description\": \"Call on arrival\",\n    \"environment\": \"test\",\n    \"events\": [\n      \"string\"\n    ],\n    \"status\": \"enabled\",\n    \"connect\": false,\n    \"disabled_reason\": \"Customer asked to cancel\",\n    \"secret\": \"string\",\n    \"created_at\": \"string\",\n    \"updated_at\": \"string\"\n  },\n  \"meta\": {\n    \"request_id\": \"string\"\n  }\n}"
             }
           ]
         }

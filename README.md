@@ -8,7 +8,7 @@ Public workspace: https://www.postman.com/kcabor/kcabor-api
 
 Source and issues: https://github.com/Kcabor/kcabor-postman
 
-`kcabor-api-v1.postman_collection.json` is a Postman v2.1 collection with every `/v1` endpoint (112 requests in 18 folders) plus the OAuth endpoints. Each request has an example body and an example response taken from the OpenAPI spec.
+`kcabor-api-v1.postman_collection.json` is a Postman v2.1 collection with every `/v1` endpoint (149 requests in 19 folders, including a Connect folder for platforms) plus the OAuth endpoints. Each request has an example body and an example response taken from the OpenAPI spec.
 
 ## Use it
 

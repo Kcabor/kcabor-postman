@@ -105,7 +105,8 @@ for (const [path, ops] of Object.entries(spec.paths)) {
   for (const [method, op] of Object.entries(ops)) {
     if (!['get', 'post', 'put', 'patch', 'delete'].includes(method)) continue;
     count++;
-    const folderName = isCustomer(path) ? 'Customer API (OAuth)' : (op.tags?.[0] || 'Other');
+    const isConnect = path.startsWith('/connected-accounts') || path.startsWith('/connect/') || path.startsWith('/sandbox/connected-accounts');
+    const folderName = isCustomer(path) ? 'Customer API (OAuth)' : (isConnect ? 'Connect' : (op.tags?.[0] || 'Other'));
     const segments = path.replace(/^\//, '').split('/').map((seg) => {
       const m = seg.match(/^\{(.+)\}$/);
       return m ? `{{${pathVar(m[1])}}}` : seg;
@@ -118,6 +119,10 @@ for (const [path, ops] of Object.entries(spec.paths)) {
         return { key: param.name, value: value === undefined ? '' : String(value), description: param.description || '', disabled: true };
       });
     const headers = [{ key: 'Accept', value: 'application/json' }];
+    // Operations marked x-kcabor-connect accept Kcabor-Account. The header is disabled: enable it to act for a connected account (platforms only).
+    if (op['x-kcabor-connect']) {
+      headers.push({ key: 'Kcabor-Account', value: '{{kcabor_account}}', disabled: true, description: 'Platforms only: a connected account id (acct_...) to act for. Enable it and set the kcabor_account variable.' });
+    }
     let body;
     const json = op.requestBody?.content?.['application/json'];
     if (json) {
@@ -261,8 +266,8 @@ const tests = [
   "  const body = pm.response.json();",
   "  const d = body && body.data;",
   "  if (d && !Array.isArray(d) && typeof d.id === 'string') {",
-  "    const map = { delivery_quote: 'quote_id', delivery: 'delivery_id', errand_quote: 'errand_quote_id', errand: 'errand_id', ride_quote: 'ride_quote_id', ride: 'ride_id', bill_purchase: 'purchase_id', webhook_endpoint: 'endpoint_id', event: 'event_id' };",
-  "    if (map[d.object]) { pm.collectionVariables.set(map[d.object], d.id); }",
+  "    const map = { delivery_quote: 'quote_id', delivery: 'delivery_id', errand_quote: 'errand_quote_id', errand: 'errand_id', ride_quote: 'ride_quote_id', ride: 'ride_id', bill_purchase: 'purchase_id', webhook_endpoint: 'endpoint_id', event: 'event_id', connected_account: 'kcabor_account' };",
+  "    if (map[d.object]) { if (map[d.object] === 'kcabor_account' && pm.environment.has('kcabor_account')) { pm.environment.set('kcabor_account', d.id); } else { pm.collectionVariables.set(map[d.object], d.id); } }",
   "  }",
   "  if (body && body.error) { console.log('Kcabor error', body.error.code, body.error.request_id); }",
   "} catch (e) {}",
@@ -284,7 +289,7 @@ const collection = {
     'quote_id', 'delivery_id', 'errand_quote_id', 'errand_id', 'ride_quote_id', 'ride_id', 'purchase_id', 'service_id', 'invoice_id',
     'store_id', 'product_id', 'category_id', 'order_id', 'sync_id', 'endpoint_id', 'event_id', 'customer_store_id',
     'customer_quote_id', 'customer_order_id', 'customer_access_token', 'customer_refresh_token', 'oauth_code',
-    'pkce_verifier', 'pkce_challenge', 'last_idempotency_key',
+    'pkce_verifier', 'pkce_challenge', 'last_idempotency_key', 'kcabor_account',
   ].map((key) => ({ key, value: '' }))],
   // Default host so the collection works without an environment and Postman's publisher check can see api.kcabor.com; environments override it.
   item: [...folders.entries()].map(([name, item]) => ({ name, item })),
@@ -302,6 +307,7 @@ const environment = (name, prefix) => ({
     { key: 'secret_key', value: `${prefix}_sk_REPLACE_ME`, type: 'secret', enabled: true },
     { key: 'oauth_client_id', value: `${prefix}_cli_REPLACE_ME`, type: 'default', enabled: true },
     { key: 'oauth_redirect_uri', value: 'https://oauth.pstmn.io/v1/callback', type: 'default', enabled: true },
+    { key: 'kcabor_account', value: '', type: 'default', enabled: true },
   ],
   _postman_variable_scope: 'environment',
 });
